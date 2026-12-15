@@ -1,4 +1,4 @@
-﻿// Case-study content, keyed by the project slug in projects.ts.
+// Case-study content, keyed by the project slug in projects.ts.
 // A project only shows a "View case study" button if it has an entry here.
 // Keep every sentence factual: add sections, edit text, or remove entries freely.
 // gallery: "phone" shows the screenshots in a phone frame (for portrait app screenshots).
@@ -12,6 +12,34 @@ export type CaseStudy = {
 };
 
 export const caseStudies: Record<string, CaseStudy> = {
+  "edubridge-ai": {
+    category: "Web application",
+    tagline: "Study smarter with AI.",
+    sections: [
+      {
+        title: "Overview",
+        body: "An AI study companion for students. It turns pasted text or uploaded course files into structured notes, answers questions from the student\u2019s own material, builds quizzes and flashcards, and uses quiz results to suggest what to study next.",
+      },
+      {
+        title: "What it does",
+        list: [
+          "Smart Notes from pasted text or uploaded PDF, Word, PowerPoint and text files, with slide and page references",
+          "AI Study Tutor that answers from your own material, with levels, teaching styles and a check-my-answer mode",
+          "AI Chat for general study questions",
+          "Quizzes with several question types, difficulty levels, a timed mode and an explanation for every option",
+          "Flashcards with spaced repetition and review reminders",
+          "Learning Insights and a study-next recommendation based on quiz history",
+          "Weekly study planner",
+          "Library for saved files and notes, with subject tags",
+          "Light and dark mode, and an Amharic answer-language setting",
+        ],
+      },
+      {
+        title: "How it is built",
+        body: "Next.js (App Router) with TypeScript. Gemini API calls run only on the server, with a per-user hourly rate limit through Upstash Redis. Google sign-in and per-account data such as quiz history, saved notes, flashcards and files are stored in Supabase Postgres. Deployed on Vercel.",
+      },
+    ],
+  },
   "amole": {
     category: "Mobile application",
     tagline: "Good food, delivered.",
@@ -111,23 +139,6 @@ export const caseStudies: Record<string, CaseStudy> = {
       {
         title: "Technology",
         body: "Written in C++17 with Qt 6 Widgets and Qt Concurrent, built with CMake and tested with QtTest.",
-      },
-    ],
-  },
-  "codealpha-banking-system": {
-    category: "Desktop application",
-    sections: [
-      {
-        title: "Overview",
-        body: "A desktop banking demo with savings and checking accounts.",
-      },
-      {
-        title: "Features",
-        body: "Deposits, withdrawals, transfers, PIN sign-in and statement export.",
-      },
-      {
-        title: "Technology",
-        body: "Written in C++17 with Qt 6 Widgets, built with CMake and tested with QtTest.",
       },
     ],
   },

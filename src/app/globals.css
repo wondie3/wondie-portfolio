@@ -648,3 +648,6 @@ html:has(dialog[open]) { overflow: hidden; }
   .ic { width: 42px; height: 42px; }
   .form { padding: 18px; }
 }
+
+/* ===== Portrait screenshots: show whole ===== */
+.slide-img[data-portrait="1"] { object-fit: contain; padding: 10px 0; }

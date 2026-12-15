@@ -17,6 +17,19 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "edubridge-ai",
+    type: "web",
+    title: "EduBridge AI",
+    visible: true,
+    status: "completed",
+    statusLabel: "Live",
+    description:
+      "An AI study companion for students: turn lecture material into structured notes, get answers from your own files, and practice with quizzes and flashcards.",
+    tech: ["Next.js", "React", "TypeScript", "Gemini API", "Supabase", "PostgreSQL", "Upstash Redis", "Vercel"],
+    repo: "https://github.com/wondie3/EduBridge-AI",
+    demo: "https://edu-bridge-ai-six.vercel.app/",
+  },
+  {
     slug: "amole",
     type: "mobile",
     title: "Amole",
@@ -72,16 +85,5 @@ export const projects: Project[] = [
       "A desktop Sudoku app that validates and solves 9×9 puzzles, saves puzzle files, and exports CSV.",
     tech: ["C++17", "Qt 6 Widgets", "Qt Concurrent", "CMake", "QtTest"],
     repo: "https://github.com/wondie3/CodeAlpha_SudokuSolver",
-  },
-  {
-    slug: "codealpha-banking-system",
-    type: "desktop",
-    title: "CodeAlpha Banking System",
-    visible: true,
-    status: "completed",
-    description:
-      "A desktop banking demo with savings and checking accounts, deposits, withdrawals, transfers, PIN sign-in, and statement export.",
-    tech: ["C++17", "Qt 6 Widgets", "CMake", "QtTest"],
-    repo: "https://github.com/wondie3/CodeAlpha_BankingSystem",
   },
 ];

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -64,7 +64,7 @@ export default function ProjectSlider({ images, title, sizes = "(max-width:700px
             fill
             sizes={sizes}
             className="slide-img"
-            onError={() => setBad((b) => [...b, src])}
+            onLoad={(e) => { const im = e.currentTarget; if (im.naturalHeight > im.naturalWidth) im.dataset.portrait = "1"; }} onError={() => setBad((b) => [...b, src])}
           />
         </div>
       ))}
