@@ -91,9 +91,19 @@ export default function CaseStudyButton({
                 </ul>
               )}
               <div className="cs-actions">
+                {project.proof && (
+                  <a className="btn ghost proof-btn" href={project.proof.href} target="_blank" rel="noopener noreferrer">
+                    {project.proof.label} &#8599;
+                  </a>
+                )}
                 {project.repo && (
                   <a className={"btn " + (project.demo ? "ghost" : "primary")} href={project.repo} target="_blank" rel="noopener noreferrer">
                     View repository &#8599;
+                  </a>
+                )}
+                {project.video && (
+                  <a className="btn ghost proof-btn" href={project.video} target="_blank" rel="noopener noreferrer">
+                    Watch demo video &#8599;
                   </a>
                 )}
                 {project.demo && (

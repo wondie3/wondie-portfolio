@@ -23,6 +23,48 @@ export type Achievement = {
 // To add a certificate, copy one block below and edit it.
 export const certificates: Achievement[] = [
   {
+    title: "Dev3pack Global Hackathon",
+    source: "Dev3pack",
+    date: "2026-11",
+    programme: "Certificate of Participation",
+    description: "Built MeterBox: Payment Rails for AI Agents.",
+    image: "/certificates/dev3pack-hackathon-participation.png",
+    file: "/certificates/dev3pack-hackathon-participation.png",
+  },
+  {
+    title: "Konseye Career Impact Summit 2026",
+    source: "Konseye: The Mentorship Network",
+    date: "2026-11-28",
+    programme: "Certificate of Recognition, virtual summit Nov 20\u201321, 2026",
+    description: "Recognized for engagement and active participation throughout the summit.",
+    image: "/certificates/konseye-career-impact-summit-2026.png",
+    file: "/certificates/konseye-career-impact-summit-2026.png",
+  },
+  {
+    title: "AI Vibeathon 2026: Second Round",
+    source: "PromptWars \u00d7 Echo Engineers",
+    date: "2026-11-28",
+    programme: "Certificate of Appreciation",
+    image: "/certificates/ai-vibeathon-2026-second-round.jpeg",
+    file: "/certificates/ai-vibeathon-2026-second-round.jpeg",
+  },
+  {
+    title: "AI Vibeathon 2026",
+    source: "PromptWars \u00d7 Echo Engineers",
+    date: "2026-11-25",
+    programme: "Certificate of Appreciation",
+    image: "/certificates/ai-vibeathon-2026-participation.png",
+    file: "/certificates/ai-vibeathon-2026-participation.png",
+  },
+  {
+    title: "3-Day EcoVision Fellowship (VI)",
+    source: "Eco Friend Global Movement",
+    date: "2026-11",
+    programme: "Certificate of Participation, Nov 13\u201315, 2026",
+    image: "/certificates/ecovision-fellowship-vi.jpg",
+    file: "/certificates/ecovision-fellowship-vi.jpg",
+  },
+  {
     title: "Frontend Developer (React)",
     source: "HackerRank",
     pin: 4,

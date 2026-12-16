@@ -12,6 +12,37 @@ export type CaseStudy = {
 };
 
 export const caseStudies: Record<string, CaseStudy> = {
+  "meterbox": {
+    category: "Dev3pack Global Hackathon (Nov 2026)",
+    tagline: "Payment rails for AI agents.",
+    sections: [
+      {
+        title: "Overview",
+        body: "AI agents make thousands of tiny API calls. Subscriptions are too rigid, and one blockchain transaction per call is too slow and expensive. MeterBox uses Solana payment channels and signed cumulative vouchers, so an agent pays per request and the provider settles once on-chain.",
+      },
+      {
+        title: "How it works",
+        list: [
+          "A user locks SOL in a channel, registers an agent key and sets spending limits.",
+          "For each request, the server answers HTTP 402 with a price.",
+          "The agent signs a voucher with a running total and an increasing nonce, and the provider verifies it instantly off-chain.",
+          "The provider settles the final total in a single transaction, so five API calls need one on-chain settlement.",
+        ],
+      },
+      {
+        title: "On-chain program",
+        body: "A Rust/Anchor program verifies the agent\u2019s Ed25519 signature and the exact voucher message on-chain. It checks the payee, the nonce and the spending limit, and it blocks replays and reuse of closed channels. Payers can top up, change limits, rotate the agent key and close the channel.",
+      },
+      {
+        title: "What is included",
+        body: "A payer dashboard, a provider dashboard, a live playground, a TypeScript SDK, a demo agent and docs.",
+      },
+      {
+        title: "Prototype scope",
+        body: "A hackathon prototype on Solana devnet. The hosted demo runs in demo mode, and wallet and settlement flows need a devnet API.",
+      },
+    ],
+  },
   "edubridge-ai": {
     category: "Web application",
     tagline: "Study smarter with AI.",

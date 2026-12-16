@@ -5,7 +5,7 @@ export type MilestoneStatus = "completed" | "current" | "upcoming";
 
 export type Milestone = {
   title: string;
-  text?: string; // one short line
+  text?: string;
   date?: string;
   when?: string;
   status: MilestoneStatus;
@@ -48,9 +48,9 @@ export const milestones: Milestone[] = [
     status: "completed",
   },
   {
-    title: "Selected for Dev3pack Global Hackathon 2026",
-    text: "The event runs Nov 27\u201329, 2026.",
+    title: "Competed in two hackathons",
+    text: "Built MeterBox at the Dev3pack Global Hackathon and was shortlisted for the AI Vibeathon offline round.",
     date: "2026-11",
-    status: "upcoming",
+    status: "completed",
   },
 ];

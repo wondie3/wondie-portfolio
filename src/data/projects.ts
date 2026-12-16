@@ -13,6 +13,8 @@ export type Project = {
   image?: string;
   repo?: string;
   demo?: string;
+  video?: string; // link to a demo video
+  proof?: { label: string; href: string }; // e.g. a certificate shown as a button
 };
 
 export const projects: Project[] = [
@@ -28,6 +30,21 @@ export const projects: Project[] = [
     tech: ["Next.js", "React", "TypeScript", "Gemini API", "Supabase", "PostgreSQL", "Upstash Redis", "Vercel"],
     repo: "https://github.com/wondie3/EduBridge-AI",
     demo: "https://edu-bridge-ai-six.vercel.app/",
+  },
+  {
+    slug: "meterbox",
+    type: "web",
+    title: "MeterBox: Payment Rails for AI Agents",
+    visible: true,
+    status: "completed",
+    statusLabel: "Hackathon Project",
+    description:
+      "Payment channels on Solana where AI agents pay per API call with signed vouchers and settle once on-chain. Built at the Dev3pack Global Hackathon (Nov 2026).",
+    tech: ["Rust", "Anchor", "TypeScript", "JavaScript", "React", "Solana web3.js"],
+    repo: "https://github.com/brookme1/MeterBox",
+    demo: "https://meterbox-phi.vercel.app/",
+    video: "https://youtu.be/6pTw2474cag",
+    proof: { label: "View Hackathon Certificate", href: "/certificates/dev3pack-hackathon-participation.png" },
   },
   {
     slug: "amole",

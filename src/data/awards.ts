@@ -1,12 +1,11 @@
 ﻿// Awards & recognition: genuine, verifiable items only. Empty list = group hidden.
 // Dates: "2026" or "2026-11". Logos: public/images/logos/<organization-name>.png (or set `logo`).
-// logoOrg: look the logo up under a different name (so one file can be shared with Experience).
 export type AwardIcon = "trophy" | "star" | "spark" | "code";
 
 export type Award = {
   title: string;
   org: string;
-  label: string; // recognition label, e.g. "Selected participant"
+  label: string; // recognition label, e.g. "Shortlisted: offline round"
   date?: string;
   icon: AwardIcon;
   logo?: string;
@@ -17,12 +16,12 @@ export type Award = {
 
 export const awards: Award[] = [
   {
-    title: "Dev3pack Global Hackathon 2026",
-    org: "Dev3pack",
-    label: "Selected participant",
+    title: "PromptWars \u00d7 AI Vibeathon 2026",
+    org: "Echo Engineers",
+    label: "Shortlisted: offline round",
     date: "2026-11",
-    icon: "spark",
-    logoOrg: "Dev3pack Global Hackathon 2026",
+    icon: "trophy",
+    note: "Shortlisted for the offline round and eligible for the Grand Finale at PW Institute of Innovation, Noida, India.",
   },
   {
     title: "GitHub Student Developer Pack",

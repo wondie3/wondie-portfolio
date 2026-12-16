@@ -651,3 +651,7 @@ html:has(dialog[open]) { overflow: hidden; }
 
 /* ===== Portrait screenshots: show whole ===== */
 .slide-img[data-portrait="1"] { object-fit: contain; padding: 10px 0; }
+
+/* ===== Project proof links ===== */
+.project-links { flex-wrap: wrap; row-gap: 4px; }
+.cs-actions .proof-btn { order: 3; }

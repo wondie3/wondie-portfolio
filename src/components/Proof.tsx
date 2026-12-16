@@ -1,4 +1,4 @@
-﻿import type { ReactNode } from "react";
+import type { ReactNode } from "react";
 import Section from "./Section";
 import Reveal from "./Reveal";
 import SafeImage from "./SafeImage";
@@ -78,7 +78,7 @@ function Cert({ a }: { a: Achievement }) {
       </span>
       <SafeImage src={preview} alt={`${a.title} certificate preview`} sizes="(max-width:700px) 100vw, 380px" className="thumb-img" />
       {!preview && <span className="cert-ph-label">{a.source}</span>}
-      {open && <span className="thumb-hint">{a.file ? "Open PDF" : "Open credential"} &#8599;</span>}
+      {open && <span className="thumb-hint">{a.file ? (/\.pdf$/i.test(a.file) ? "Open PDF" : "Open certificate") : "Open credential"} &#8599;</span>}
     </>
   );
   return (
@@ -105,7 +105,7 @@ function Cert({ a }: { a: Achievement }) {
         <div className="cert-actions">
           {a.file && (
             <a className="btn ghost sm" href={a.file} target="_blank" rel="noopener noreferrer">
-              View PDF
+              {/\.pdf$/i.test(a.file) ? "View PDF" : "View certificate"}
             </a>
           )}
           {a.file && (

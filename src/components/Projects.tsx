@@ -42,9 +42,9 @@ export default function Projects() {
                         ))}
                       </ul>
                     )}
-                    {(p.repo || p.demo || study) && (
+                    {(p.repo || p.demo || p.proof || study) && (
                       <div className="project-links">
-                        {study && <CaseStudyButton project={p} study={study} images={images} number={number} />}
+                        {study && <CaseStudyButton project={p} study={study} images={images} number={number} />}{p.proof && (<a href={p.proof.href} target="_blank" rel="noopener noreferrer">Certificate &#8599;</a>)}
                         {p.repo && (
                           <a href={p.repo} target="_blank" rel="noopener noreferrer">
                             Source &#8599;
