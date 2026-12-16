@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
+﻿import type { ReactNode } from "react";
 import Section from "./Section";
 import Reveal from "./Reveal";
 import SafeImage from "./SafeImage";
-import CertificateGrid from "./CertificateGrid";
+import AllDialog from "./AllDialog";
 import AwardCard from "./AwardCard";
 import Journey from "./Journey";
 import { certificates, type Achievement, type AchievementStatus } from "../data/achievements";
@@ -12,6 +12,8 @@ import { projects } from "../data/projects";
 import { skillGroups } from "../data/skills";
 import { formatDate } from "../lib/dates";
 import { resolvePreview } from "../lib/certificateImage";
+
+const TOP = 3; // how many certificates show before "View all"
 
 const statusLabel: Record<AchievementStatus, string> = {
   completed: "Completed",
@@ -70,6 +72,7 @@ function Group({ label, count, children }: { label: string; count: number; child
 
 function Cert({ a }: { a: Achievement }) {
   const open = a.file ?? a.verify ?? a.link;
+  const isPdf = /\.pdf$/i.test(a.file ?? "");
   const preview = resolvePreview(a.image, a.file);
   const thumb = (
     <>
@@ -78,7 +81,7 @@ function Cert({ a }: { a: Achievement }) {
       </span>
       <SafeImage src={preview} alt={`${a.title} certificate preview`} sizes="(max-width:700px) 100vw, 380px" className="thumb-img" />
       {!preview && <span className="cert-ph-label">{a.source}</span>}
-      {open && <span className="thumb-hint">{a.file ? (/\.pdf$/i.test(a.file) ? "Open PDF" : "Open certificate") : "Open credential"} &#8599;</span>}
+      {open && <span className="thumb-hint">{a.file ? (isPdf ? "Open PDF" : "Open certificate") : "Open credential"} &#8599;</span>}
     </>
   );
   return (
@@ -105,7 +108,7 @@ function Cert({ a }: { a: Achievement }) {
         <div className="cert-actions">
           {a.file && (
             <a className="btn ghost sm" href={a.file} target="_blank" rel="noopener noreferrer">
-              {/\.pdf$/i.test(a.file) ? "View PDF" : "View certificate"}
+              {isPdf ? "View PDF" : "View certificate"}
             </a>
           )}
           {a.file && (
@@ -129,6 +132,7 @@ export default function Proof() {
     { value: projects.filter((p) => p.visible).length, label: "Projects" },
     { value: skillGroups.reduce((n, g) => n + g.items.length, 0), label: "Technologies" },
   ];
+  const sorted = pinnedFirst(certificates);
   const journey = milestones.map((m) => ({
     title: m.title,
     text: m.text,
@@ -149,13 +153,24 @@ export default function Proof() {
         </ul>
       </Reveal>
 
-      {certificates.length > 0 && (
-        <Group label="Certificates" count={certificates.length}>
-          <CertificateGrid limit={6}>
-            {pinnedFirst(certificates).map((a) => (
+      {sorted.length > 0 && (
+        <Group label="Certificates" count={sorted.length}>
+          <div className="cert-grid cert-inline">
+            {sorted.slice(0, TOP).map((a) => (
               <Cert key={a.title + a.source} a={a} />
             ))}
-          </CertificateGrid>
+          </div>
+          {sorted.length > TOP && (
+            <div className="cert-more">
+              <AllDialog label={`View all certificates (${sorted.length})`} title="All certificates">
+                <div className="cert-grid cert-all">
+                  {sorted.map((a) => (
+                    <Cert key={a.title + a.source} a={a} />
+                  ))}
+                </div>
+              </AllDialog>
+            </div>
+          )}
         </Group>
       )}
 

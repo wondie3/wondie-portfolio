@@ -1,6 +1,8 @@
 import { Fragment } from "react";
 import DotField from "./DotField";
 import HeroProfile from "./HeroProfile";
+import SocialLinks from "./SocialLinks";
+import CvViewer from "./CvViewer";
 import { resolveProfilePhoto } from "../lib/profilePhoto";
 import { personal } from "../data/personal";
 
@@ -39,18 +41,9 @@ export default function Hero() {
               Contact me
             </a>
             {/* The only CV button on the whole site */}
-            <a className="btn ghost" href={personal.cv} download>
-              Download CV
-            </a>
+            <CvViewer href={personal.cv} />
           </div>
-          <div className="links rise d3">
-            <a href={personal.social.github} target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-            <a href={personal.social.linkedin} target="_blank" rel="noopener noreferrer">
-              LinkedIn
-            </a>
-          </div>
+          <SocialLinks className="hero-social rise d3" keys={["github", "linkedin"]} />
         </section>
 
         <HeroProfile

@@ -6,6 +6,7 @@ import Skills from "../components/Skills";
 import Experience from "../components/Experience";
 import Proof from "../components/Proof";
 import Contact from "../components/Contact";
+import ConnectStrip from "../components/ConnectStrip";
 import { personal } from "../data/personal";
 
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
         <Proof />
         <Contact />
       </main>
+      <ConnectStrip />
       <footer className="footer">
         © {new Date().getFullYear()} {personal.name}
       </footer>
