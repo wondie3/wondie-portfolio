@@ -1,18 +1,44 @@
-"use client";
+﻿"use client";
 
 import { useEffect, useRef } from "react";
 import SafeImage from "./SafeImage";
 
+type OrbitBadge = { label: string; url?: string };
+
 type Props = {
-  name: string;
+  name?: string;
   initial: string;
-  university: string;
+  university?: string;
   location: string;
   photo?: string;
   photoAlt: string;
+  orbit?: OrbitBadge[];
 };
 
-export default function HeroProfile({ name, initial, university, location, photo, photoAlt }: Props) {
+function Badges({ items }: { items: OrbitBadge[] }) {
+  return (
+    <>
+      {items.map((b, i) => {
+        const a = ((-90 + (i * 360) / items.length) * Math.PI) / 180;
+        const left = 50 + 50 * Math.cos(a);
+        const top = 50 + 50 * Math.sin(a);
+        return (
+          <span key={b.label} className="orb-b" style={{ left: left.toFixed(2) + "%", top: top.toFixed(2) + "%" }}>
+            <span className="orb-b-in">
+              {b.url ? (
+                <span className="ic-mask" style={{ WebkitMaskImage: `url(${b.url})`, maskImage: `url(${b.url})` }} />
+              ) : (
+                b.label.slice(0, 2)
+              )}
+            </span>
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
+export default function HeroProfile({ initial, location, photo, photoAlt, orbit = [] }: Props) {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -64,6 +90,13 @@ export default function HeroProfile({ name, initial, university, location, photo
                 "radial-gradient(closest-side, rgba(var(--em-rgb, 18, 184, 102), 0.38), rgba(var(--em-rgb, 18, 184, 102), 0.08) 60%, transparent 75%)",
             }}
           />
+          {/* ring behind the portrait */}
+          <div className="orbit-box orbit-back" aria-hidden="true">
+            <div className="orb-layer">
+              <div className="orb-ring" />
+              <div className="orb-ring2" />
+            </div>
+          </div>
           <div style={{ position: "relative" }}>
             <div
               style={{
@@ -73,7 +106,9 @@ export default function HeroProfile({ name, initial, university, location, photo
                 placeItems: "center",
                 overflow: "hidden",
                 borderRadius: 28,
-                background: photo ? "transparent" : "radial-gradient(circle at 50% 32%, var(--g1, #19d97a) 0%, var(--g2, #0b7a43) 50%, var(--g3, #052a19) 100%)",
+                background: photo
+                  ? "transparent"
+                  : "radial-gradient(circle at 50% 32%, var(--g1, #19d97a) 0%, var(--g2, #0b7a43) 50%, var(--g3, #052a19) 100%)",
                 boxShadow: photo ? "none" : "0 30px 80px rgba(0,0,0,0.45), 0 0 80px rgba(var(--em-rgb, 18, 184, 102), 0.25)",
               }}
             >
@@ -81,9 +116,10 @@ export default function HeroProfile({ name, initial, university, location, photo
                 aria-hidden="true"
                 style={{
                   position: "relative",
+                  display: photo ? "none" : "block",
                   fontFamily: "var(--f-display)",
                   fontWeight: 700,
-                  fontSize: "clamp(5rem, 11vw, 8rem)", display: photo ? "none" : "block",
+                  fontSize: "clamp(5rem, 11vw, 8rem)",
                   lineHeight: 1,
                   color: "var(--white2, #eafff2)",
                   textShadow: "0 0 44px rgba(var(--neon-rgb, 70, 255, 148), 0.6)",
@@ -93,12 +129,19 @@ export default function HeroProfile({ name, initial, university, location, photo
               </b>
               <SafeImage src={photo} alt={photoAlt} sizes="360px" priority className={photo ? "photo-img hp-cut" : "photo-img"} />
             </div>
-            <div style={{ textAlign: "center", marginTop: 14, display: "grid", gap: 3 }}>
-              <strong style={{ fontFamily: "var(--f-display)", fontSize: "1.35rem", color: "var(--white, #f2fff7)" }}>{name}</strong>
-              <span style={{ fontSize: "0.92rem", opacity: 0.8 }}>{university}</span>
-              <span style={{ fontSize: "0.9rem", opacity: 0.85 }}>{location}</span>
+            <div className="status" style={{ justifyContent: "center", marginTop: 6 }}>
+              <i />
+              {location}
             </div>
           </div>
+          {/* badges in front, revolving with the ring */}
+          {orbit.length > 0 && (
+            <div className="orbit-box orbit-front" aria-hidden="true">
+              <div className="orb-layer">
+                <Badges items={orbit} />
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </aside>

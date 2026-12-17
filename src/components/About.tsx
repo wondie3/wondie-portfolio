@@ -1,4 +1,4 @@
-﻿import Section from "./Section";
+import Section from "./Section";
 import Reveal from "./Reveal";
 import SafeImage from "./SafeImage";
 import { personal } from "../data/personal";
@@ -27,7 +27,7 @@ export default function About() {
               </div>
               <div>
                 <p className="pc-name">{personal.name}</p>
-                <p className="pc-role">{personal.roles[0]}</p>
+                <p className="pc-role">{personal.roles[personal.roles.length - 1]}</p>
               </div>
             </div>
             <dl className="pc-facts">

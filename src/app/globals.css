@@ -720,3 +720,53 @@ html:has(dialog[open]) { overflow: hidden; }
   .connect-link { padding: 8px 12px; gap: 10px; }
   .connect-list { gap: 8px; }
 }
+
+/* ===== Hero polish: readable subtitle, text backdrop, availability pill ===== */
+.role { font-family: var(--f-body); font-weight: 600; letter-spacing: 0.01em; }
+.hero > section { position: relative; }
+.hero > section::before { content: ""; position: absolute; z-index: -1; inset: -36px -48px; pointer-events: none; background: radial-gradient(ellipse 72% 64% at 42% 50%, rgba(var(--ink-rgb), 0.84) 0%, rgba(var(--ink-rgb), 0.6) 55%, rgba(var(--ink-rgb), 0) 100%); }
+.intro { text-shadow: 0 1px 14px rgba(var(--ink-rgb), 0.9); }
+.avail { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 20px; padding: 8px 16px; border-radius: 999px; font: 600 0.9rem var(--f-body); color: var(--mist); background: rgba(var(--em-rgb), 0.14); border: 1px solid rgba(var(--neon-rgb), 0.45); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.avail i { width: 9px; height: 9px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 12px var(--neon); animation: pulse 2s ease-in-out infinite; }
+@media (max-width: 600px) {
+  .avail { font-size: 0.82rem; padding: 7px 13px; margin-bottom: 14px; }
+  .hero > section::before { inset: -24px -18px; }
+}
+
+/* ===== role-fix: subtitle wraps between items instead of running under the photo ===== */
+.role { font-size: clamp(1rem, 1.5vw, 1.3rem); line-height: 1.55; max-width: 100%; }
+.role > .sep { display: none; }
+.role > span:not(.sep) { display: inline-block; white-space: nowrap; }
+.role > span:not(.sep):not(:last-child)::after { content: "|"; color: var(--neon); padding: 0 0.6em; }
+@media (max-width: 600px) { .role { font-size: 0.95rem; } }
+
+/* ===== bright-bg: remove the dark glow behind the hero text, restore the bright background ===== */
+.hero > section::before { display: none; }
+.intro { text-shadow: 0 1px 8px rgba(var(--ink-rgb), 0.75); }
+
+/* ===== Orbit around the profile photo ===== */
+.orbit-box { position: absolute; left: -16%; width: 132%; top: 47%; transform: translateY(-50%); aspect-ratio: 1; pointer-events: none; }
+.orbit-back { z-index: 0; }
+.orbit-front { z-index: 3; }
+.orb-layer { position: absolute; inset: 0; animation: orb-spin 60s linear infinite; }
+.orb-ring { position: absolute; inset: 0; border-radius: 50%; border: 2px dashed rgba(var(--neon-rgb), 0.5); box-shadow: 0 0 40px rgba(var(--em-rgb), 0.25), inset 0 0 40px rgba(var(--em-rgb), 0.12); }
+.orb-ring::before, .orb-ring::after { content: ""; position: absolute; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 14px var(--neon); }
+.orb-ring::before { top: -5px; }
+.orb-ring::after { bottom: -5px; }
+.orb-ring2 { position: absolute; inset: 7%; border-radius: 50%; border: 1px solid rgba(var(--hi-rgb), 0.22); animation: orb-rev 90s linear infinite; }
+.orb-ring2::before { content: ""; position: absolute; top: 50%; left: -4px; width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: rgba(var(--hi-rgb), 0.9); box-shadow: 0 0 10px var(--neon); }
+.orb-b { position: absolute; width: 46px; height: 46px; transform: translate(-50%, -50%); }
+.orb-b-in { display: grid; place-items: center; width: 100%; height: 100%; border-radius: 14px; color: var(--neon); font: 700 0.72rem var(--f-body); background: rgba(var(--ink-rgb), 0.72); border: 1px solid var(--glass-line); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45), 0 0 24px rgba(var(--em-rgb), 0.3); animation: orb-rev 60s linear infinite; }
+.orb-b .ic-mask { width: 24px; height: 24px; }
+@keyframes orb-spin { to { transform: rotate(360deg); } }
+@keyframes orb-rev { to { transform: rotate(-360deg); } }
+@media (max-width: 600px) {
+  .orbit-box { left: -8%; width: 116%; }
+  .orb-b { width: 38px; height: 38px; }
+  .orb-b .ic-mask { width: 20px; height: 20px; }
+}
+
+
+/* ===== orbit-4: four badges, ring centered higher so the bottom badge clears the location line ===== */
+.orbit-box { top: 40%; }
+@media (max-width: 600px) { .orbit-box { left: -2%; width: 104%; } }
