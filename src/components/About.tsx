@@ -1,18 +1,15 @@
-import Section from "./Section";
+﻿import Section from "./Section";
 import Reveal from "./Reveal";
 import SafeImage from "./SafeImage";
 import { personal } from "../data/personal";
-import { skillGroups } from "../data/skills";
-import { experience } from "../data/experience";
+import { aboutBio, aboutRole, aboutFacts } from "../data/about";
 
 export default function About() {
-  const learning = skillGroups.flatMap((g) => g.items).filter((s) => s.note === "learning").map((s) => s.name);
-  const community = experience.find((e) => e.featured);
   return (
     <Section id="about" index="02" eyebrow="About" title="About me" intensity={0.5} focus={[0.15, 0.6]}>
       <div className="two-col about-grid">
         <Reveal>
-          {personal.bio.map((para, i) => (
+          {aboutBio.map((para, i) => (
             <p key={para} className={i === 0 ? "prose lead" : "prose"}>
               {para}
             </p>
@@ -27,42 +24,25 @@ export default function About() {
               </div>
               <div>
                 <p className="pc-name">{personal.name}</p>
-                <p className="pc-role">{personal.roles[personal.roles.length - 1]}</p>
+                <p className="pc-role">{aboutRole}</p>
               </div>
             </div>
             <dl className="pc-facts">
-              <div>
-                <dt>Studying</dt>
-                <dd>Computer Science, {personal.university}</dd>
-              </div>
-              <div>
-                <dt>Based in</dt>
-                <dd>{personal.location}</dd>
-              </div>
-              <div>
-                <dt>Interests</dt>
-                <dd>
-                  <ul className="chips">
-                    {personal.interests.map((i) => (
-                      <li key={i}>{i}</li>
-                    ))}
-                  </ul>
-                </dd>
-              </div>
-              {learning.length > 0 && (
-                <div>
-                  <dt>Learning</dt>
-                  <dd>{learning.join(", ")}</dd>
-                </div>
-              )}
-              {community && (
-                <div>
-                  <dt>Community</dt>
+              {aboutFacts.map((f) => (
+                <div key={f.label}>
+                  <dt>{f.label}</dt>
                   <dd>
-                    {community.title}, {community.org}
+                    {f.value}
+                    {f.chips && (
+                      <ul className="chips">
+                        {f.chips.map((c) => (
+                          <li key={c}>{c}</li>
+                        ))}
+                      </ul>
+                    )}
                   </dd>
                 </div>
-              )}
+              ))}
             </dl>
           </aside>
         </Reveal>
