@@ -779,3 +779,12 @@ html:has(dialog[open]) { overflow: hidden; }
   .role > span:not(.sep)::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--neon); box-shadow: 0 0 10px rgba(var(--neon-rgb), 0.7); }
   .intro { text-wrap: pretty; }
 }
+
+/* ===== role-two: phones show the subtitle as two bigger lines (third item is in the bio) ===== */
+@media (max-width: 600px) {
+  .role { display: grid; gap: 4px; margin: 18px 0 16px; padding-left: 14px; border-left: 3px solid var(--neon); font-size: 1.3rem; line-height: 1.25; font-weight: 700; letter-spacing: -0.005em; }
+  .role > span:not(.sep) { display: block; white-space: normal; color: var(--white); }
+  .role > span:not(.sep)::before { content: none; }
+  .role > span:not(.sep):nth-of-type(3) { color: var(--neon); }
+  .role > span:not(.sep):last-child { display: none; }
+}
