@@ -770,3 +770,12 @@ html:has(dialog[open]) { overflow: hidden; }
 /* ===== orbit-4: four badges, ring centered higher so the bottom badge clears the location line ===== */
 .orbit-box { top: 40%; }
 @media (max-width: 600px) { .orbit-box { left: -2%; width: 104%; } }
+
+/* ===== role-stack: on phones the subtitle is a tidy list, no dangling dividers ===== */
+@media (max-width: 600px) {
+  .role { display: grid; gap: 8px; margin: 18px 0 14px; font-size: 1rem; line-height: 1.4; }
+  .role > span:not(.sep) { display: flex; align-items: center; gap: 12px; white-space: normal; }
+  .role > span:not(.sep):not(:last-child)::after { content: none; }
+  .role > span:not(.sep)::before { content: ""; flex: none; width: 8px; height: 8px; background: var(--neon); box-shadow: 0 0 10px rgba(var(--neon-rgb), 0.7); }
+  .intro { text-wrap: pretty; }
+}
